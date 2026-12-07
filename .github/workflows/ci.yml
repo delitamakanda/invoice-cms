@@ -22,9 +22,6 @@ jobs:
           python-version: '3.14'
           cache: 'pip'
 
-      - name: Install wkhtmltopdf (PDF)
-        run: sudo apt-get update -q && sudo apt-get install -y -q wkhtmltopdf
-
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
