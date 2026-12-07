@@ -74,9 +74,6 @@ jobs:
           pip install -r requirements.txt
           npm ci --prefix frontend
 
-      - name: Installer wkhtmltopdf (génération PDF)
-        run: sudo apt-get update -q && sudo apt-get install -y -q wkhtmltopdf
-
       - name: Installer Playwright MCP et Chromium
         run: |
           dir="$RUNNER_TEMP/playwright-mcp"
