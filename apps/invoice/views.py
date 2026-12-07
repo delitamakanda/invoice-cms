@@ -1,10 +1,7 @@
-import pdfkit
-
 from django.core.exceptions import PermissionDenied
 from django.core.mail import EmailMultiAlternatives
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
-from django.template.loader import get_template
 
 from rest_framework import viewsets, status, authentication, permissions
 from rest_framework.decorators import api_view, authentication_classes, permission_classes
@@ -15,6 +12,7 @@ from .models import Invoice, Item
 
 from .serializers import InvoiceSerializer
 from .services.invoicing_service import InvoiceService
+from .services.pdf_service import render_invoice_pdf
 from apps.invoice.services.e_reporting_service import EReportingService
 
 class InvoiceViewSet(viewsets.ModelViewSet):
@@ -47,11 +45,7 @@ def generate_pdf(request, invoice_id):
     invoice = get_object_or_404(
         Invoice, pk=invoice_id, created_by=request.user)
     team = Team.objects.filter(created_by=request.user).first()
-    template = get_template('pdf.html')
-    if invoice.is_credit_for:
-        template = get_template('pdf_creditnote.html')
-    html = template.render({'invoice': invoice, 'team': team})
-    pdf = pdfkit.from_string(html, False, options={})
+    pdf = render_invoice_pdf(invoice, team)
     response = HttpResponse(pdf, content_type='application/pdf')
     response['Content-Disposition'] = 'attachment; filename="invoice.pdf"'
 
@@ -81,10 +75,7 @@ def send_reminder(request, invoice_id):
         to
     )
     message.attach_alternative(html_content, 'text/html')
-    template = get_template('pdf.html')
-    html = template.render({'invoice': invoice, 'team': team})
-    pdf = pdfkit.from_string(html, False, options={})
-
+    pdf = render_invoice_pdf(invoice, team)
 
     if pdf:
         name = 'invoice_%s.pdf' % invoice.invoice_number

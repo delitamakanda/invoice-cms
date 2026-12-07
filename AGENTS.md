@@ -12,7 +12,7 @@ Ces consignes s'appliquent à tout le dépôt `invoice-cms`.
 - Backend : Python 3.14 + Django 6.0 + Django REST Framework, projet `invoices/`, apps métier dans `apps/`.
 - Frontend : Vue 3 + Vue CLI + Ant Design Vue dans `frontend/`.
 - Authentification : endpoints DRF internes compatibles token DRF côté API, token stocké dans `localStorage` côté frontend.
-- PDF : templates Django dans `templates/`, génération via `pdfkit`/`wkhtmltopdf`.
+- PDF : templates Django dans `templates/`, génération via `weasyprint` (`apps/invoice/services/pdf_service.py`).
 - Dev local : base SQLite par défaut ; production : configuration PostgreSQL Azure dans `invoices/settings_prod.py`.
 
 ## Commandes utiles
@@ -58,7 +58,7 @@ cd frontend && npm run build
 - Ne pas modifier les migrations existantes déjà versionnées, sauf demande explicite.
 - Protéger les données utilisateur : filtrer les querysets par `request.user` pour les ressources privées.
 - Garder les endpoints API sous le préfixe `/api/v1/`.
-- Les vues PDF doivent rester compatibles avec `pdfkit` et les templates Django.
+- Les vues PDF doivent rester compatibles avec `weasyprint` et les templates Django.
 - Ne pas committer de secrets, tokens, dumps de base de données, fichiers `.env`, `db.sqlite3`, `media/`, `staticfiles/`, `node_modules/` ou builds temporaires.
 
 ## Style

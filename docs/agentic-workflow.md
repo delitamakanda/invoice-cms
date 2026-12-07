@@ -129,8 +129,9 @@ Le premier lancement manuel importe tout le backlog existant dans le board.
   Le rendu de production (SPA compilée servie par Django via
   `django-webpack-loader`) n'est pas exercé par l'agent.
 - API sous `/api/v1/`, propriété des objets par `created_by` (pas `user`).
-- `wkhtmltopdf` est installé dans les workflows `agent-implement`,
-  `agent-review` et `ci` pour que la génération PDF (`pdfkit`) marche en test.
+- La génération PDF utilise `weasyprint`, qui nécessite les paquets système
+  Pango (`libpango-1.0-0`, `libpangoft2-1.0-0`) dans les workflows
+  `agent-implement`, `agent-review` et `ci`.
 - Pas de clé externe : emails via le backend console, facturation électronique
   et e-reporting via `apps/invoice/services/mock_*`.
 - Le dépôt n'avait ni lanceur de tests frontend ni Prettier : ajout de Vitest

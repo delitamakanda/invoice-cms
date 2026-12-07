@@ -13,7 +13,7 @@ Navigateur Vue 3
   -> Django / Django REST Framework
   -> apps métier client, team, invoice
   -> SQLite en local ou PostgreSQL en production
-  -> templates Django + pdfkit pour les PDFs
+  -> templates Django + weasyprint pour les PDFs
 ```
 
 Django sert aussi l'application frontend compilée via `TemplateView`, `django-webpack-loader` 3.x et les assets statiques générés par Vue CLI.
@@ -136,7 +136,7 @@ Les routes avec `meta.requireLogin` redirigent vers `/sign-in` si `store.state.u
 1. Le frontend appelle l'endpoint PDF d'une facture authentifiée.
 2. Le backend vérifie que la facture appartient à l'utilisateur.
 3. Django rend `pdf.html` ou `pdf_creditnote.html`.
-4. `pdfkit.from_string()` convertit le HTML en PDF.
+4. `render_invoice_pdf()` (`apps/invoice/services/pdf_service.py`) convertit le HTML en PDF via `weasyprint.HTML(...).write_pdf()`.
 5. La réponse est renvoyée en `application/pdf` avec téléchargement.
 
 ### Relance email

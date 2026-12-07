@@ -13,7 +13,7 @@ Mémoire durable du projet `invoice-cms` pour les agents IA.
 - Base locale : SQLite via `invoices/settings.py`.
 - Base production : PostgreSQL Azure via `invoices/settings_prod.py`.
 - Assets statiques production : WhiteNoise.
-- PDFs : `pdfkit` côté Django, templates `templates/pdf.html` et `templates/pdf_creditnote.html`.
+- PDFs : `weasyprint` côté Django (service `pdf_service.py`), templates `templates/pdf.html` et `templates/pdf_creditnote.html`.
 - Observabilité frontend : Datadog RUM initialisé dans `frontend/src/main.js` à partir de variables `VUE_APP_DATADOG_*`.
 
 ## Domain model durable
@@ -30,7 +30,7 @@ Mémoire durable du projet `invoice-cms` pour les agents IA.
 - Les endpoints applicatifs restent sous `/api/v1/`.
 - Le frontend suppose que l'API est servie depuis la même origine (`endpoint = '/'` et `axios.defaults.baseURL = '/'`).
 - Le token d'authentification est stocké dans `localStorage` et envoyé sous la forme `Authorization: Token <token>`.
-- Les PDFs dépendent de `wkhtmltopdf` disponible dans l'environnement d'exécution.
+- Les PDFs dépendent de `weasyprint` et des bibliothèques système Pango (`libpango-1.0-0`, `libpangoft2-1.0-0`). Les templates utilisent flex (pas de `inline-block` + `font-size: 0`) et `@page`.
 - Les montants utilisent des `DecimalField`; éviter les calculs flottants côté backend.
 
 ## Risques connus / dette technique
